@@ -238,6 +238,12 @@ body.calm .pwig,body.calm .pwag,body.calm .pflap,body.calm .pflk,body.calm .pglo
 .tpanel .go{width:100%}.tpanel .go:disabled{opacity:.55}
 .fixst{position:fixed;left:50%;top:30%;z-index:30;pointer-events:none;font:900 30px Fredoka,Nunito,sans-serif;color:#5ff0b0;text-shadow:0 2px 0 #0b5a3e,0 0 12px #5ff0b088;transform:translate(-50%,0) rotate(-8deg);animation:fixst 1.4s ease-out forwards}
 @keyframes fixst{0%{opacity:0;transform:translate(-50%,0) rotate(-8deg) scale(1.8)}18%{opacity:1;transform:translate(-50%,0) rotate(-8deg) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) rotate(-8deg)}}
+.tpl{margin:6px 0 10px;animation:tfade .6s 1.5s both}.tplq{margin:0 0 8px;font:800 16px Nunito,sans-serif;color:#cfe6ff}
+.tplr{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.tplb{display:grid;justify-items:center;gap:2px;width:88px;padding:8px 4px 10px;border-radius:16px;border:2px solid #ffffff33;background:#ffffff12;color:#fff;font:700 14px Nunito,sans-serif;cursor:pointer}
+.tplb.on{border-color:#ffd84d;background:#ffd84d22;box-shadow:0 0 0 3px #ffd84d33}.tplb b{max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tplb small{color:#cfd6ff;font-size:12px}.tpla{width:54px;height:54px;display:block}.tpla svg{width:100%;height:100%}
+.plsw{margin:2px 0 0}.pll{display:grid;gap:8px;margin:6px 0 10px}.plr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px;border-radius:14px;background:#ffffff0d;border:2px solid #ffffff1f}.plr.on{border-color:#ffd84d88}
+.pla{width:44px;height:44px;flex:none}.pla svg{width:100%;height:100%}.pln{flex:1 1 120px;display:grid;min-width:0}.pln b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pln small{opacity:.8}.plb{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-left:auto}.plrm{color:#ffb3b3}
+.plrn{display:flex;gap:6px;align-items:center}.plin{flex:1;min-width:0;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid #ffffff44;background:#0006;color:#fff}#plNew{flex:1;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid #ffffff44;background:#0006;color:#fff;min-width:0}
 .btier{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:11px}.btier.t-bronze{color:#f3b27a}.btier.t-silver{color:#dfe6ee}.btier.t-gold{color:#ffd84d}.btier.t-plat{color:#9fe8ff}
 .btier.t-prism{background:linear-gradient(90deg,#ff7ab8,#ffd84d,#6fe0ff,#b892ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .badge .bwait{color:#ffd84d}
@@ -677,7 +683,7 @@ body[data-int="3"] .mile b,body[data-int="4"] .mile b{font-size:clamp(34px,10.5v
     <p class="ttag">The number facts adventure</p>
     <div class="tme" id="tMe" aria-hidden="true"></div>
     <p class="tgreet" id="tGreet"></p>
-    <button class="go tgo" id="tGo">Tap to play</button>
+    <div class="tpl" id="tPl" hidden></div><button class="go tgo" id="tGo">Tap to play</button>
     <button class="ghost tinst" id="tInst" hidden>Install as an app</button>
   </div>
 </div>
@@ -743,7 +749,7 @@ details ul{padding-left:20px;margin:12px 0 0}details li{margin-bottom:8px}
 <section id="home">
   <div class="hero" id="hero">
     <button class="hpet" id="hPet" hidden></button><button class="phint" id="hPetHint" hidden aria-label="Choose a pet. Opens the Pets shop"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10.5" r="2.2"/><circle cx="9.5" cy="6.5" r="2.2"/><circle cx="14.5" cy="6.5" r="2.2"/><circle cx="18.5" cy="10.5" r="2.2"/></g></svg>Choose a pet</button><span class="pbub" id="pBub" hidden></span><button class="ptreat" id="hTreat" hidden></button>
-    <p class="who" id="who" hidden></p>
+    <p class="who" id="who" hidden></p><button class="mini plsw" id="plSw" hidden>Switch player</button>
     <div class="tiles">
       <div class="tile"><b id="hStreak"></b><span id="hStreakL">This week</span></div>
       <div class="tile"><b id="hLvl"></b><div class="bar"><i id="hLvlBar"></i></div><span id="hLvlL"></span></div>
@@ -1112,6 +1118,11 @@ label.rng{display:flex;justify-content:space-between;font-weight:700}input.rng{w
     <p class="sub">A correct answer faster than this counts as known by heart and earns the speed bonus. Two-digit answers get a little extra time for typing.</p>
     <div class="seg" id="tSeg"></div>
     <label class="tog"><input type="checkbox" id="gaps"> Fill-in-the-gap once a fact is Secure, division once it is Mastered</label>
+    <h4>Players</h4>
+    <p class="sub">Up to 4 players on this device. Each has completely separate progress.</p>
+    <div id="plList" class="pll"></div>
+    <div class="row" id="plAddW"><input id="plNew" maxlength="16" placeholder="New player's name" autocomplete="off"><button id="plAdd" class="ghost">Add player</button></div>
+    <p id="plMsg" class="sub" aria-live="polite"></p>
     <h4>Back up progress</h4>
     <p class="sub" id="bkInfo">Progress is saved in this browser on this device only. Copy the code to keep a backup or to move to another device.</p>
     <div class="row"><button id="copy" class="ghost">Copy progress code</button><button id="restore" class="ghost">Restore from code</button></div>
@@ -1121,14 +1132,14 @@ label.rng{display:flex;justify-content:space-between;font-weight:700}input.rng{w
     <h4 class="dz">Start again</h4>
     <p class="sub">Erases all progress on this device. Copy a progress code first if you might want it back.</p>
     <button id="reset" class="danger">Reset all progress</button>
-    <p class="sub appv">MATHSHAVEN version 26 Dec 2026 · 10</p>
+    <p class="sub appv">MATHSHAVEN version 26 Dec 2026 · 11</p>
   </div>
 </div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='ttt.v1',IV=[0,1,2,4,7,14,30,60,120],N=[2,3,4,5,6,7,8,9,10,11,12];
+const PL=plLoad(),KEY=pKey(PL.cur),IV=[0,1,2,4,7,14,30,60,120],N=[2,3,4,5,6,7,8,9,10,11,12];
 const R={1:0,10:1,2:2,5:3,11:4,3:5,4:6,9:7,6:8,8:9,7:10,12:11};
 const LV={new:'Not started',learn:'Learning',sec:'Secure',mas:'Mastered'};
 const FLAME='<svg viewBox="0 0 24 24" class="flame"><path d="M12.5 1.5c.8 4.2-3.6 5.6-3.6 9.6a3.1 3.1 0 0 0 6.2.2c0-1.2-.5-2.2-1-3.1 2.3 1.2 4.4 3.9 4.4 7.4a6.5 6.5 0 0 1-13 0c0-6.6 6.6-8.4 7-14.1z"/></svg>';
@@ -1159,7 +1170,18 @@ function norm(o){const f=fresh();o=o&&typeof o==='object'?o:f;o.items=o.items&&t
   o.g.ch=Array.isArray(o.g.ch)?o.g.ch:[];o.g.inv=Object.assign({boost:0,saver:0},o.g.inv||{});o.g.arm=o.g.arm||{};o.g.name=o.g.name||'';o.g.title=o.g.title||'';
   for(const k of['cp','tq','tc','bc','games'])o.g[k]=o.g[k]||0;o.g.chests=Array.isArray(o.g.chests)?o.g.chests:[];o.g.gems=o.g.gems||{};o.g.pb=o.g.pb||{};return o}
 {let r=null;try{r=localStorage.getItem(KEY);S=norm(r?JSON.parse(r):null);if(r&&S.g.tq>0)try{let pt=0;try{const pr=localStorage.getItem(KEY+'.prev');pt=pr?(JSON.parse(pr).g||{}).tq||0:0}catch(y){}if(S.g.tq>=pt)localStorage.setItem(KEY+'.prev',r)}catch(x){}}catch(e){try{if(r)localStorage.setItem(KEY+'.bak',r)}catch(x){}stored=false;S=norm(null)}}
+{const me=PL.list.find(x=>x.id===PL.cur);if(me&&me.name&&!(S.g.name||'').trim())S.g.name=me.name}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));stored=true}catch(e){stored=false}$('warn').hidden=stored}
+/* ---------- players: up to 4 on one device, each with a completely separate save ---------- */
+function pKey(id){return id==='p1'?'ttt.v1':'ttt.v1.'+id}
+function plLoad(){let o=null;try{o=JSON.parse(localStorage.getItem('ttt.players')||'null')}catch(e){}if(!o||!Array.isArray(o.list)||!o.list.length)o={cur:'p1',list:[{id:'p1',name:''}]};if(!o.list.some(x=>x.id===o.cur))o.cur=o.list[0].id;return o}
+function plSave(){try{localStorage.setItem('ttt.players',JSON.stringify(PL))}catch(e){}}
+const PLMAX=4;
+function plPeek(id){if(id===PL.cur)return S;try{return JSON.parse(localStorage.getItem(pKey(id))||'null')}catch(e){return null}}
+function plName(p,i){const o=plPeek(p.id),n=((o&&o.g&&o.g.name)||p.name||'').trim();return n||'Player '+(i+1)}
+function plLevel(p){const o=plPeek(p.id);return o&&o.g?lvlOf(o.g.xp||0).L:1}
+function plAv(p){const o=plPeek(p.id);try{return`<svg viewBox="-6 -6 112 112" overflow="visible" aria-hidden="true">${avatar(Object.assign({},(o&&o.g&&o.g.eq)||fresh().g.eq,{pet:'none'}),null,null,{})}</svg>`}catch(e){return''}}
+function plSwitch(id,go){if(id===PL.cur&&!go)return;save();PL.cur=id;plSave();try{if(go)localStorage.setItem('ttt.go','1')}catch(e){}location.reload()}
 
 const item=(a,b,t='m')=>S.items[t+a+'x'+b];
 /* levels come from quick, correct answers (practice), not from days */
@@ -2376,7 +2398,7 @@ function renderHome(){
   $('hGoal').innerHTML=`<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.915" stroke="currentColor" opacity=".18"/><circle cx="18" cy="18" r="15.915" stroke="${gp>=100?'var(--mas)':'currentColor'}" stroke-dasharray="${gp} 100" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>${gp}%`;
   $('hGoalL').textContent=gp>=100?'Goal done today':`${dl.q||0}/${S.set.goalQ} questions or ${dl.gm||0}/2 games today`;
   $('big').textContent=none?'Pick at least one table':due?(due>25?'Plenty to practise today':`${due} fact${due>1?'s':''} to practise`):nw?'Ready for new facts':'All caught up';
-  {const w=$('who'),nm=S.g.name,t=S.g.title;w.hidden=!nm&&!t;w.textContent=nm||'';if(t){const b=document.createElement('b'),it=SHOP.title.find(x=>x.name===t);b.textContent=(nm?' · ':'')+t;if(it&&['Legendary','Mythic'].includes(tier(it)))b.className='tlegend';w.appendChild(b)}}
+  $('plSw').hidden=PL.list.length<2;{const w=$('who'),nm=S.g.name,t=S.g.title;w.hidden=!nm&&!t;w.textContent=nm||'';if(t){const b=document.createElement('b'),it=SHOP.title.find(x=>x.name===t);b.textContent=(nm?' · ':'')+t;if(it&&['Legendary','Mythic'].includes(tier(it)))b.className='tlegend';w.appendChild(b)}}
   refreshChal();$('chal').innerHTML=S.g.ch.map(chalHTML).join('');
   {const lg=S.g.login||{d:-1,last:''},y=addDays(td,-1);let got=-1,nx=0;if(lg.last===td){got=lg.d;nx=-1}else if(lg.last){got=lg.d===6?-1:lg.d;nx=lg.d===6?0:lg.d+1}
    $('ladder').innerHTML=LOGIN.map((c,i)=>`<span class="${i<=got?'got':i===nx?'next':''}">Day ${i+1}<b>${i===6?'Chest':c}</b></span>`).join('')}
@@ -3299,7 +3321,21 @@ window.addEventListener('pagehide',()=>{if(CS.on&&(S.g.tq||0)>CS.tq)cloudPush()}
 
 /* ---------- settings ---------- */
 let lastFocus=null;
-function renderSheet(){
+function renderPlayers(){const L=$('plList');if(!L)return;
+  L.innerHTML=PL.list.map((p,i)=>`<div class="plr${p.id===PL.cur?' on':''}"><span class="pla">${plAv(p)}</span><span class="pln"><b>${esc(plName(p,i))}</b><small>Level ${plLevel(p)}${p.id===PL.cur?' · playing now':''}</small></span><span class="plb">${p.id===PL.cur?'':`<button class="mini" data-pgo="${p.id}">Play</button>`}<button class="mini" data-pren="${p.id}">Rename</button>${p.id!==PL.cur?`<button class="mini plrm" data-prm="${p.id}">Remove</button>`:''}</span></div>`).join('');
+  $('plAddW').hidden=PL.list.length>=PLMAX;
+  L.querySelectorAll('[data-pgo]').forEach(b=>b.onclick=()=>plSwitch(b.dataset.pgo,true));
+  L.querySelectorAll('[data-pren]').forEach(b=>b.onclick=()=>{const id=b.dataset.pren,row=b.closest('.plr'),p=PL.list.find(x=>x.id===id),i=PL.list.indexOf(p);row.querySelector('.plb').style.display='none';row.querySelector('.pln').innerHTML=`<span class="plrn"><input class="plin" maxlength="16" value="${esc(plName(p,i))}"><button class="mini" data-pok>Save</button></span>`;const inp=row.querySelector('.plin');inp.focus();inp.select();
+    const ok=()=>{const v=inp.value.trim().slice(0,16);if(!v){renderPlayers();return}p.name=v;if(id===PL.cur){S.g.name=v;save();renderHome()}else{const o=plPeek(id);if(o&&o.g){o.g.name=v;try{localStorage.setItem(pKey(id),JSON.stringify(o))}catch(e){}}}plSave();renderPlayers()};
+    row.querySelector('[data-pok]').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()}});
+  L.querySelectorAll('[data-prm]').forEach(b=>b.onclick=()=>{const id=b.dataset.prm,p=PL.list.find(x=>x.id===id),i=PL.list.indexOf(p);if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Tap again to remove';$('plMsg').textContent=`This erases all of ${plName(p,i)}'s progress on this device. Copy their progress code first if you might want it back.`;return}
+    for(const k of['','.prev','.bak'])try{localStorage.removeItem(pKey(id)+k)}catch(e){}PL.list=PL.list.filter(x=>x.id!==id);plSave();$('plMsg').textContent=`${plName(p,i)} removed.`;renderPlayers()})}
+$('plAdd').onclick=()=>{const v=$('plNew').value.trim().slice(0,16);if(!v){$('plMsg').textContent='Type a name first.';$('plNew').focus();return}if(PL.list.length>=PLMAX)return;
+  if(PL.list.length===1&&!(S.g.name||'').trim()){PL.list[0].name=PL.list[0].name||'Player 1'}
+  let n=1;while(PL.list.some(x=>x.id==='p'+n))n++;PL.list.push({id:'p'+n,name:v});plSave();$('plNew').value='';$('plMsg').textContent=`${v} added. Tap Play next to their name to switch.`;renderPlayers();renderHome()};
+$('plNew').onkeydown=e=>{if(e.key==='Enter')$('plAdd').onclick()};
+$('plSw').onclick=()=>{save();location.reload()};
+function renderSheet(){renderPlayers();
   $('bkInfo').textContent=CS.on?'Progress is saved on this device and copied to your Claude account after each game. A progress code is a spare copy you can keep anywhere.':'Progress is saved in this browser on this device only. Copy the code to keep a backup or to move to another device.';
   $('tSeg').innerHTML=[2,3,4,5].map(t=>`<button data-t="${t}" aria-pressed="${S.set.target===t}">${t} s</button>`).join('');
   $('gSeg').innerHTML=[20,30,50].map(t=>`<button data-g="${t}" aria-pressed="${S.set.goalQ===t}">${t} questions</button>`).join('');
@@ -3403,6 +3439,8 @@ function showTitle(){const t=$('title');if(!t)return;
   const pid=typeof curPet==='function'?curPet():null;$('tMe').innerHTML=`<svg viewBox="-6 -6 112 112" overflow="visible">${avatar(Object.assign({},S.g.eq,{pet:'none'}),null,null,{lv:lvlOf(S.g.xp).L,hd:1})}</svg>`+(pid?`<span class="tpet">${petSVG(pid,petStage())}</span>`:'');
   const sk=streakNow(),nm=(S.g.name||'').trim();
   $('tGreet').textContent=S.g.games?`Welcome back${nm?', '+nm:''}!${wkDays()?` · ${Math.min(wkDays(),wkGoal())}/${wkGoal()} days this week`:''}`:'Ready for your first adventure?';
+  {const P=$('tPl');P.hidden=PL.list.length<2;if(!P.hidden){P.innerHTML=`<p class="tplq">Who's playing?</p><div class="tplr">${PL.list.map((p,i)=>`<button class="tplb${p.id===PL.cur?' on':''}" data-pl="${p.id}"><span class="tpla">${plAv(p)}</span><b>${esc(plName(p,i))}</b><small>Level ${plLevel(p)}</small></button>`).join('')}</div>`;
+    P.querySelectorAll('[data-pl]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.pl;if(id===PL.cur)t.onclick(e);else plSwitch(id,true)})}}
   t.hidden=false;t.classList.remove('out');document.body.classList.add('titleOn');
   let gone=false;const go=e=>{if(gone)return;gone=true;if(e)e.preventDefault();if(S.set.fs&&fsOK())fsEnter();try{ac();sfx.big()}catch(x){}const r=$('tGo').getBoundingClientRect();burst(140,{x:r.left+r.width/2,y:r.top+r.height/2,sh:'star',c:['#ffd84d','#fff3b0','#a0e7ff','#ff9fd0','#ffffff'],v:1.1});
     t.classList.add('out');document.body.classList.remove('titleOn');const first=!S.g.games&&!S.g.tq&&S.g.q&&S.g.q.a===0&&S.g.q.s===0&&S.g.q.seen<0;setTimeout(()=>{t.hidden=true;t.classList.remove('out');sp.innerHTML='';renderHome();if(first&&mainDef())playStep(ACTS[0],ACTS[0].steps[0])},560)};
@@ -3441,7 +3479,7 @@ function fsUI(){const ok=fsOK()&&!(typeof inst==='function'&&inst()&&!fsOn()&&ma
 $('fsB').onclick=fsToggle;$('fsS').onclick=fsToggle;
 document.addEventListener('fullscreenchange',fsUI);document.addEventListener('webkitfullscreenchange',fsUI);
 fsUI();
-if(location.hash!=='#notitle')showTitle();
+{let g=0;try{g=localStorage.getItem('ttt.go')==='1';localStorage.removeItem('ttt.go')}catch(e){}if(location.hash!=='#notitle'&&!g)showTitle();else if(g)renderHome()}
 // Android Back: one guard history entry; each Back closes the top layer or goes up one screen
 let navG=false;
 function navPush(){try{history.pushState({mh:1},'');navG=true}catch(e){}}
